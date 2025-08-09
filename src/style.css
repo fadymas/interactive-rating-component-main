@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+:root {
+   /* Typography */
+   --main-font: "Overpass", sans-serif;
+   /* Regular & Bold */
+
+   /* Primary color */
+   --Orange-500: hsl(25, 97%, 53%);
+
+   /* Neutral colors */
+   --White: hsl(0, 100%, 100%);
+   --Grey-500: hsl(217, 12%, 63%);
+   --Grey-900: hsl(213, 19%, 18%);
+   --Grey-950: hsl(216, 12%, 8%);
+   --Grey-border: #2d3742;
+   /* Button background */
+}
+
+/* ==========================================================================
+   Rating Button Styles
+   ========================================================================== */
+
+.rating__rate-button {
+   background-color: var(--Grey-border);
+   color: var(--Grey-500);
+   border-radius: 50%;
+   width: 2.625rem;
+   height: 2.625rem;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   font-weight: bold;
+   outline: none;
+   transition: background-color 10ms, color 10ms;
+}
+
+/* Focus styles for accessibility (keyboard navigation) */
+.rating__rate-button:is(:focus-within, :focus, :focus-visible) {
+   background-color: var(--White);
+   color: var(--Grey-950);
+   outline: 0;
+}
+
+@media (min-width: 1024px) {
+   .rating__rate-button {
+      width: 3.125rem;
+      height: 3.125rem;
+   }
+}
+
+/* Hover state (before selection) */
+.rating__rate-button:hover {
+   background-color: var(--White);
+   color: var(--Grey-900);
+}
+
+/* Active state (when user selects rating) */
+.rating__rate-button--active {
+   background-color: var(--Orange-500);
+   color: var(--White);
+   transition: all 300ms;
+   /* Smooth highlight */
+}
+
+/* Keep active state color even on hover/focus */
+.rating__rate-button--active:is(:hover, :focus-within, :focus, :focus-visible) {
+   background-color: var(--Orange-500);
+   color: var(--White);
+}
+
+/* ==========================================================================
+   Submit Button Styles
+   ========================================================================== */
+
+.submit-btn {
+   background-color: var(--Orange-500);
+   color: var(--Grey-900);
+   transition: background-color 0.2s, color 0.2s;
+}
+
+/* Hover & focus state */
+.submit-btn:is(:hover, :focus-within, :focus, :focus-visible) {
+   background-color: var(--White);
+   color: var(--Grey-950);
+   outline: 0;
+}

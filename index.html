@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/favicon-32x32.png"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./dist/style.min.css" />
+
+    <script src="./dist/main.js" defer></script>
+
+    <title>Frontend Mentor | Interactive rating component</title>
+  </head>
+
+  <body
+    class="min-h-screen bg-[var(--Grey-950)] flex items-center justify-center font-[family-name:var(--main-font)]"
+  >
+    <!-- Main container for the rating card -->
+    <main
+      class="bg-[var(--Grey-900)] rounded-2xl px-6 pt-6 py-8 w-[20.5rem] max-w-sm shadow-lg lg:w-103"
+    >
+      <!-- Form section for rating submission -->
+      <form action="" class="flex-col gap-4 flex">
+        <!-- Icon  at the top -->
+        <figure
+          class="bg-[var(--Grey-border)] rounded-full w-10 h-10 flex items-center justify-center mb-2"
+        >
+          <img
+            src="./images/icon-star.svg"
+            alt=""
+            role="presentation"
+            class="w-4 h-4"
+          />
+        </figure>
+
+        <h1 class="text-white text-2xl tracking-[-0.0625rem] font-bold">
+          How did we do?
+        </h1>
+
+        <!-- Instruction paragraph -->
+        <p
+          class="text-[var(--Grey-500)] text-[.9375rem]/[1.375rem] tracking-[-0.0281rem]"
+        >
+          Please let us know how we did with your support request. All feedback
+          is appreciated to help us improve our offering!
+        </p>
+
+        <!-- Rating buttons (1–5) -->
+        <section class="main__rating flex justify-between mb-2">
+          <button
+            type="button"
+            class="rating__rate-button"
+            data-rate="1"
+            aria-label="Rate 1"
+          >
+            1
+          </button>
+          <button
+            type="button"
+            class="rating__rate-button"
+            data-rate="2"
+            aria-label="Rate 2"
+          >
+            2
+          </button>
+          <button
+            type="button"
+            class="rating__rate-button"
+            data-rate="3"
+            aria-label="Rate 3"
+          >
+            3
+          </button>
+          <button
+            type="button"
+            class="rating__rate-button"
+            data-rate="4"
+            aria-label="Rate 4"
+          >
+            4
+          </button>
+          <button
+            type="button"
+            class="rating__rate-button"
+            data-rate="5"
+            aria-label="Rate 5"
+          >
+            5
+          </button>
+        </section>
+
+        <!-- Submit button triggers JS logic to hide the rating form and show the thank-you state -->
+        <button
+          type="submit"
+          class="submit-btn w-full py-3 rounded-full text-[.9375rem] tracking-[.075rem] font-bold transition-colors"
+        >
+          SUBMIT
+        </button>
+      </form>
+
+      <!-- Thank-you message -->
+      <section class="main__thanks hidden flex-col items-center gap-5">
+        <figure>
+          <img
+            src="./images/illustration-thank-you.svg"
+            alt=""
+            role="presentation"
+          />
+        </figure>
+
+        <!-- This shows the selected rating dynamically via JS by updating the #selected-rating span -->
+        <div class="bg-[var(--Grey-border)] rounded-full px-6 py-2">
+          <span
+            class="text-[var(--Orange-500)] text-[.9375rem] trackgin-[-0.0469rem]"
+          >
+            You selected <span id="selected-rating">5</span> out of 5
+          </span>
+        </div>
+
+        <h2 class="text-white text-2xl font-bold text-center">Thank you!</h2>
+
+        <!-- Message -->
+        <p
+          class="text-[var(--Grey-500)] text-[.9375rem]/[1.375rem] tracking-[-0.0281rem] text-center lg:text-[1.11rem]/[1.5rem] lg:tracking-[-1.26px]"
+        >
+          We appreciate you taking the time to give a rating. If you ever need
+          more support, don’t hesitate to get in touch!
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
